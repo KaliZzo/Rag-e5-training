@@ -1,0 +1,13 @@
+# Experiment 001: Baseline with standard E5-base
+
+defaults:
+  - baseline
+
+experiment:
+  name: exp001_baseline
+  description: "First experiment - baseline E5-base on Hebrew corpus"
+  tags:
+    - exp001
+    - baseline
+    - e5-base
+

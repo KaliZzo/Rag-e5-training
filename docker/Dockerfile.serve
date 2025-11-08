@@ -1,0 +1,47 @@
+FROM python:3.10-slim-bullseye
+
+# Set working directory
+WORKDIR /app
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# Install only essential system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+ENV PATH="/root/.cargo/bin:${PATH}"
+
+# Copy only serving requirements
+COPY requirements/base.txt requirements/serve.txt /tmp/
+
+# Install dependencies (no cache needed in production)
+RUN uv pip install --system -r /tmp/serve.txt && \
+    rm -rf /tmp/requirements
+
+# Copy only serving code
+COPY src/__init__.py /app/src/
+COPY src/serving /app/src/serving/
+COPY src/utils /app/src/utils/
+COPY src/models/__init__.py /app/src/models/
+COPY src/models/embedding_model.py /app/src/models/
+
+# Copy models and index (these should be mounted as volumes)
+# Models and index are mounted at runtime via docker-compose volumes
+
+# Expose port
+EXPOSE 8000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:8000/health || exit 1
+
+# Run the API server
+CMD ["uvicorn", "src.serving.api:app", "--host", "0.0.0.0", "--port", "8000"]
+

@@ -1,0 +1,40 @@
+# @package _global_
+
+# Baseline experiment configuration
+
+# Experiment metadata
+experiment:
+  name: baseline
+  description: "Baseline E5-base fine-tuning on Hebrew OSCAR"
+  tags:
+    - baseline
+    - e5-base
+    - hebrew
+
+# Model configuration
+model:
+  name: intfloat/multilingual-e5-base
+  max_seq_length: 512
+  query_prefix: "query: "
+  passage_prefix: "passage: "
+
+# Data paths
+data:
+  train_pairs: data/processed/train/pairs.jsonl
+  val_pairs: data/processed/val/pairs.jsonl
+  test_pairs: data/processed/test/pairs.jsonl
+
+# Training configuration
+training:
+  epochs: 2
+  learning_rate: 2e-5
+  batch_size: 32
+  warmup_steps: 500
+  output_dir: models/checkpoints/e5_he_baseline
+  fp16: false
+  eval_steps: 500
+  save_steps: 1000
+  logging_steps: 100
+  loss: MultipleNegativesRankingLoss
+  use_hard_negatives: false
+

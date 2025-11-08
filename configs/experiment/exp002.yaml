@@ -1,0 +1,22 @@
+# Experiment 002: Extended tokenizer for Hebrew
+
+defaults:
+  - /config
+  - /data: hebrew_corpus
+  - /model: custom
+  - /training: extended_tokenizer
+
+experiment:
+  name: exp002_extended_tokenizer
+  description: "Extended tokenizer with 5K Hebrew-specific tokens"
+  tags:
+    - exp002
+    - extended_tokenizer
+    - hebrew_optimized
+
+# Paths
+paths:
+  data_dir: data/processed
+  output_dir: experiments/runs/${experiment.name}
+  model_dir: models/checkpoints/${experiment.name}
+

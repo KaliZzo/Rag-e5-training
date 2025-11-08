@@ -1,0 +1,23 @@
+# Training with hard negative mining
+
+# @package training
+
+defaults:
+  - baseline
+
+experiment_name: hard_negatives
+
+# Hard negative mining
+hard_negatives:
+  enabled: true
+  num_negatives: 7
+  mining_strategy: bm25  # or 'semantic', 'random'
+  update_frequency: 1000  # Mine new negatives every N steps
+
+# Adjusted batch size for hard negatives
+batch_size: 16  # Smaller due to more negatives per sample
+
+# Loss function with hard negatives
+loss: MultipleNegativesRankingLoss
+temperature: 0.05
+

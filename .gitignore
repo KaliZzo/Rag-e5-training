@@ -1,0 +1,83 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Data files (TOO HEAVY FOR GIT!)
+data/raw/
+data/interim/
+data/processed/
+data/external/
+
+# Keep structure but ignore content
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Models (TOO HEAVY FOR GIT!)
+models/checkpoints/
+models/production/
+*.bin
+*.pt
+*.pth
+*.safetensors
+
+# Experiments
+experiments/runs/
+experiments/mlruns/
+
+# Logs
+logs/
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Cache
+.cache/
+*.cache
+.hypothesis/
+
+# DVC
+/dvc.lock
+.dvc/tmp/
+
+# Hydra
+outputs/
+multirun/
+
+# MLflow
+mlruns/
+
+# Temporary files
+*.tmp
+*.temp
+test_*.sh
+quick_test.sh
+monitor_progress.sh
+
+

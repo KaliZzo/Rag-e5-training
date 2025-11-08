@@ -1,0 +1,55 @@
+# Default configuration for Embedding-RAG project
+
+defaults:
+  - _self_
+  - experiment: baseline
+
+# Random seed for reproducibility
+seed: 42
+
+# Data configuration
+data:
+  # Directories
+  raw_dir: data/raw/docs
+  interim_dir: data/interim
+  processed_dir: data/processed
+  
+  # Input formats to process
+  input_formats:
+    - txt
+    - xml
+    - html
+    - json
+    - jsonl
+  
+  # Preprocessing settings
+  preprocessing:
+    remove_html: true
+    remove_urls: true
+    normalize_whitespace: true
+  
+  # Passage splitting
+  min_words: 80
+  max_words: 300
+  overlap_words: 20
+  
+  # Deduplication
+  dedup_threshold: 0.95
+  
+  # Train/val/test split
+  train_ratio: 0.8
+  val_ratio: 0.1
+  test_ratio: 0.1
+
+# Logging configuration
+logging:
+  level: INFO
+  log_dir: logs
+
+# Hydra configuration
+hydra:
+  run:
+    dir: experiments/runs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  job:
+    chdir: false
+

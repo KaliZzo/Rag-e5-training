@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embedding-rag"
+version = "0.1.0"
+description = "Hebrew Embedding Model Training and RAG System"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "transformers>=4.44",
+    "sentence-transformers>=3.0",
+    "datasets>=2.19",
+    "faiss-cpu>=1.8.0",
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "python-dotenv",
+    "ujson",
+    "numpy",
+    "scikit-learn",
+    "beautifulsoup4",
+    "lxml",
+    "rank-bm25",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+train = [
+    "accelerate>=0.26.0",
+    "rank-bm25",
+    "mlflow",
+    "tensorboard",
+]
+serve = [
+    "fastapi",
+    "uvicorn[standard]",
+    "hnswlib",
+]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "black",
+    "isort",
+    "mypy",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+

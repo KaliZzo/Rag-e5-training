@@ -1,0 +1,26 @@
+# Custom Hebrew model configuration
+
+# @package model
+
+name: custom_hebrew_embedding
+type: custom
+base_model: intfloat/multilingual-e5-base
+
+# Model architecture
+hidden_size: 768
+num_layers: 12
+num_attention_heads: 12
+max_seq_length: 512
+
+# Pooling
+pooling: mean
+normalize_embeddings: true
+
+# Custom settings
+use_extended_tokenizer: true
+tokenizer_extra_tokens: 5000
+
+# No prefix for custom model
+query_prefix: ""
+passage_prefix: ""
+

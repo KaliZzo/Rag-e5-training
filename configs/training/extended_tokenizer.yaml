@@ -1,0 +1,20 @@
+# Training with extended Hebrew tokenizer
+
+# @package training
+
+defaults:
+  - baseline
+
+experiment_name: extended_tokenizer
+
+# Use custom model with extended tokenizer
+model:
+  use_extended_tokenizer: true
+  tokenizer_extra_tokens: 5000
+
+# Slightly lower LR due to new embeddings
+learning_rate: 1.5e-5
+
+# Longer warmup for new tokens
+warmup_ratio: 0.15
+

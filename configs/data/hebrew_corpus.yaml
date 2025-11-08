@@ -1,0 +1,35 @@
+# Configuration for Hebrew corpus preprocessing
+
+# @package data
+
+# Inherit base data config
+defaults:
+  - /data@_here_
+
+# Hebrew-specific settings
+source: hebrew_mixed
+
+# Preprocessing for Hebrew
+preprocessing:
+  remove_html: true
+  remove_urls: true
+  normalize_whitespace: true
+  # Hebrew-specific: remove RTL marks, fix diacritics, etc.
+  normalize_hebrew: true
+
+# Passage splitting (adjusted for Hebrew)
+min_words: 80
+max_words: 300
+overlap_words: 20
+
+# More aggressive deduplication for web-scraped Hebrew
+dedup_threshold: 0.90
+
+# Input formats
+input_formats:
+  - txt
+  - xml
+  - html
+  - json
+  - jsonl
+

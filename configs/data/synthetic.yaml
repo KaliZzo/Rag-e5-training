@@ -1,0 +1,17 @@
+# Configuration for synthetic data generation
+
+# @package data
+
+source: synthetic
+
+# Synthetic data generation settings
+synthetic:
+  num_passages: 10000
+  min_words: 80
+  max_words: 300
+  templates_path: data/templates/hebrew_templates.txt
+  use_llm: false
+
+# No deduplication needed for synthetic
+dedup_threshold: 1.0
+

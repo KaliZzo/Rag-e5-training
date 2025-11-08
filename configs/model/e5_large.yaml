@@ -1,0 +1,24 @@
+# E5-large-v2 model configuration
+
+# @package model
+
+name: intfloat/multilingual-e5-large
+type: sentence_transformer
+
+# Model architecture
+hidden_size: 1024
+num_layers: 24
+num_attention_heads: 16
+max_seq_length: 512
+
+# Pooling
+pooling: mean
+normalize_embeddings: true
+
+# Prefix for E5 models
+query_prefix: "query: "
+passage_prefix: "passage: "
+
+# Training
+gradient_checkpointing: true  # Required for large model
+

@@ -1,0 +1,50 @@
+FROM python:3.10-bullseye
+
+# Set working directory
+WORKDIR /workspace
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=0 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    # HuggingFace cache
+    HF_HOME=/workspace/.cache/huggingface \
+    TRANSFORMERS_CACHE=/workspace/.cache/huggingface/transformers \
+    HF_DATASETS_CACHE=/workspace/.cache/huggingface/datasets
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+ENV PATH="/root/.cargo/bin:${PATH}"
+
+# Copy requirements
+COPY requirements/base.txt requirements/train.txt /workspace/requirements/
+
+# Install Python dependencies with pip cache
+RUN --mount=type=cache,target=/root/.cache/pip \
+    uv pip install --system -r /workspace/requirements/train.txt
+
+# Copy project files
+COPY . /workspace/
+
+# Install project in editable mode
+RUN uv pip install --system -e .
+
+# Create cache directories
+RUN mkdir -p /workspace/.cache/huggingface/transformers \
+    /workspace/.cache/huggingface/datasets \
+    /workspace/.cache/pip
+
+# Set volumes for caching
+VOLUME ["/workspace/.cache", "/workspace/data", "/workspace/experiments", "/workspace/models"]
+
+# Default command
+CMD ["python", "scripts/train.py"]
+
